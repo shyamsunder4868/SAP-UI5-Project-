@@ -1,0 +1,9 @@
+{
+  "employees": [
+    { "name": "John", "status": "Active", "salary": 50000 },
+    { "name": "Priya", "status": "Inactive", "salary": 40000 },
+    { "name": "Amit", "status": "Active", "salary": 60000 },
+    { "name": "Sara", "status": "Inactive", "salary": 45000 },
+    { "name": "David", "status": "Active", "salary": 70000 }
+  ]
+}

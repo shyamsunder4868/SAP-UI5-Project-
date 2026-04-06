@@ -1,0 +1,106 @@
+{
+  "_version": "1.60.0",
+
+  "sap.app": {
+    "id": "sap.com.task.product",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "Product Details",
+    "description": "Product Details Application",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(ymcxvgtnvmwpr1woag0jvgi0))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "minUI5Version": "1.108.0",
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sap.com.task.product.i18n.i18n"
+        }
+      },
+
+      "": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": false
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "sap.com.task.product.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "viewPath": "sap.com.task.product.view"
+      },
+
+      "routes": [
+        {
+          "pattern": "",
+          "name": "home",
+          "target": "home"
+        },
+        {
+          "pattern": "detail/{ProductID}",
+          "name": "detail",
+          "target": "detail"
+        }
+      ],
+
+      "targets": {
+        "home": {
+          "viewName": "HomePage"
+        },
+        "detail": {
+          "viewName": "DetailPage"
+        }
+      }
+    }
+  }
+}

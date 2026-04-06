@@ -1,0 +1,97 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "sap.com.task.routingapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "99adf0f9-99a0-418f-a9c2-638bfbe8e8ce"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sap.com.task.routingapp.i18n.i18n"
+        }
+      },
+       "employeeModel": {
+    "type": "sap.ui.model.json.JSONModel",
+    "uri": "model/data.json"
+  }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "sap.com.task.routingapp.view",
+        "async": true,
+        "viewPath": "sap.com.task.routingapp.view"
+      },
+     "routes": [
+        { "pattern": "", "name": "list", "target": "listPage" },
+        { "pattern": "details/{id}", "name": "details", "target": "detailsPage" },
+        { "pattern": "edit/{id}", "name": "edit", "target": "editPage" }
+      ],
+      "targets": {
+        "listPage": { "viewName": "ListPage" },
+        "detailsPage": { "viewName": "DetailsPage" },
+        "editPage": { "viewName": "EditPage" }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.com.task.routingapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

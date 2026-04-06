@@ -1,0 +1,25 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+    <Dialog id="productDialog">
+
+        <VBox class="sapUiSmallMargin">
+
+            <Input value="{dialog>/ID}" placeholder="Enter ID"/>
+            <Input value="{dialog>/Name}" placeholder="Enter Name"/>
+            <Input value="{dialog>/Description}" placeholder="Enter Description"/>
+            <Input value="{dialog>/Price}" placeholder="Enter Price"/>
+            <Input value="{dialog>/Rating}" placeholder="Enter Rating"/>
+
+        </VBox>
+
+        <beginButton>
+            <Button text="Save" press="HP_onSaveProduct"/>
+        </beginButton>
+
+        <endButton>
+            <Button text="Cancel" press="HP_onCancel"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

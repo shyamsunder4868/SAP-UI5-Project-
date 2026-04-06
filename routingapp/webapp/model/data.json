@@ -1,0 +1,7 @@
+{
+  "employees": [
+    { "id": 101, "name": "Anjali", "city": "Berlin", "salary": 5000, "status": "Active", "role": "Admin" },
+    { "id": 102, "name": "Shyam", "city": "Munich", "salary": 4000, "status": "Active", "role": "Employee" },
+    { "id": 103, "name": "Ravi", "city": "Hamburg", "salary": 4500, "status": "Inactive", "role": "Employee" }
+  ]
+}

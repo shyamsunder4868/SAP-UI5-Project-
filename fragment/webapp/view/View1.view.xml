@@ -1,0 +1,39 @@
+<mvc:View controllerName="sap.com.fragment.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page>
+
+        <Table id="userTable" items="{/users}" mode="SingleSelectLeft">
+
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title text="{i18n>userList}"/>
+                    <ToolbarSpacer />
+                    <Button text="{i18n>add}" press="onAdd"/>
+                    <Button text="{i18n>edit}" press="onEdit"/>
+                    <Button text="{i18n>delete}" press="onDelete"/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column><Text text="{i18n>name}"/></Column>
+                <Column><Text text="{i18n>id}"/></Column>
+                <Column><Text text="{i18n>email}"/></Column>
+                <Column><Text text="{i18n>price}"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem type="Navigation" press="onCheckDetails">
+                    <cells>
+                        <Text text="{name}"/>
+                        <Text text="{id}"/>
+                        <Text text="{email}"/>
+                        <Text text="{ path: 'price', formatter: '.formatter.formatPrice' }"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+
+        </Table>
+    </Page>
+</mvc:View>

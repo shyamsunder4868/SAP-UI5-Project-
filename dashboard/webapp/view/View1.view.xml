@@ -1,0 +1,112 @@
+<mvc:View controllerName="sap.com.task.dashboard.controller.View1"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:l="sap.ui.layout"
+    height="100%">
+
+    <Page title="Employee Dashboard" enableScrolling="true">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Responsive Cards -->
+                <l:Grid defaultSpan="L4 M6 S12" hSpacing="1" vSpacing="1">
+
+                    <VBox class="sapUiSmallMargin sapUiContentPadding"
+                          style="border:1px solid #ccc; border-radius:8px;">
+                        <Title text="Total Employees"/>
+                        <ObjectNumber number="{/totalEmployees}"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMargin sapUiContentPadding"
+                          style="border:1px solid #ccc; border-radius:8px;">
+                        <Title text="Active Employees"/>
+                        <ObjectNumber number="{/activeEmployees}" state="Success"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMargin sapUiContentPadding"
+                          style="border:1px solid #ccc; border-radius:8px;">
+                        <Title text="Inactive Employees"/>
+                        <ObjectNumber number="{/inactiveEmployees}" state="Error"/>
+                    </VBox>
+
+                </l:Grid>
+
+                <!-- COLUMN CHART -->
+                <viz:VizFrame 
+                    vizType="area"
+                    height="400px"
+                    width="100%"
+                    class="sapUiMediumMarginTop"
+                    uiConfig="{applicationSet:'fiori'}"
+                    selectData="onSelectData"
+                    vizProperties="{
+                        title: { text: 'Employee Chart (Column)' }
+                    }">
+
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{/employees}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition name="Employee" value="{name}" />
+                            </viz.data:dimensions>
+
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition name="Salary" value="{salary}" />
+                            </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+
+                    <viz:feeds>
+                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Salary"/>
+                        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Employee"/>
+                    </viz:feeds>
+
+                </viz:VizFrame>
+
+            </VBox>
+
+            <!-- BAR CHART -->
+            <VBox class="sapUiMediumMarginTop">
+
+                <Title text="Employee Chart (Bar / Horizontal)" level="H3"/>
+
+                <viz:VizFrame 
+                    vizType="bar"
+                    height="400px"
+                    width="100%"
+                    uiConfig="{applicationSet:'fiori'}"
+                    selectData="onSelectData"
+                    vizProperties="{
+                        title: { text: 'Employee Chart (Bar)' }
+                    }">
+
+                    <viz:dataset>
+                        <viz.data:FlattenedDataset data="{/employees}">
+                            <viz.data:dimensions>
+                                <viz.data:DimensionDefinition name="Employee" value="{name}" />
+                            </viz.data:dimensions>
+
+                            <viz.data:measures>
+                                <viz.data:MeasureDefinition name="Salary" value="{salary}" />
+                            </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                    </viz:dataset>
+
+                    <viz:feeds>
+                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Salary"/>
+                        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Employee"/>
+                    </viz:feeds>
+
+                </viz:VizFrame>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,60 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog title="{i18n>dialogTitle}">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- ID -->
+                <Label text="{i18n>lblID}" />
+                <Input id="HP_id_ID" 
+                    placeholder="{i18n>phID}" 
+                    editable="{= ${viewModel>/isEdit} ? false : true }"
+                    liveChange="onIdLiveChange"/>
+
+                <!-- Name -->
+                <Label text="{i18n>lblName}" />
+                <Input id="HP_id_Name" 
+                    placeholder="{i18n>phName}"
+                    liveChange="onNameLiveChange"/>
+
+                <!-- Description -->
+               <Label text="{i18n>lblDescription}" />
+
+<TextArea 
+    id="HP_id_Description"
+    placeholder="{i18n>phDescription}"
+    rows="3"
+    width="100%"
+    growing="true"
+    growingMaxLines="5"
+    maxLength="200"
+    showExceededText="true"/>
+
+                <!-- Rating -->
+                <Label text="{i18n>lblRating}" />
+                <Input id="HP_id_Rating" 
+                    placeholder="{i18n>phRating}" liveChange="onRatingLiveChange"/>
+
+                <!-- Price -->
+                <Label text="{i18n>lblPrice}" />
+                <Input id="HP_id_Price" 
+                    placeholder="{i18n>phPrice}"
+                    liveChange="onPriceLiveChange"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button text="{i18n>btnSave}" press="onSave"/>
+        </beginButton>
+
+        <endButton>
+            <Button text="{i18n>btnCancel}" press="onClose"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

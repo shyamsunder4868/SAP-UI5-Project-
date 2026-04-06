@@ -1,0 +1,61 @@
+<mvc:View controllerName="odata.sap.com.odata.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Product App">
+
+        <content>
+
+            <Button text="Load Data" press="_loadData" type="Emphasized"/>
+
+            <Table id="idMyTable"
+                items="{LocalModel>/results}"
+                mode="SingleSelectMaster"
+                selectionChange="onRowSelect"
+                growing="true">
+                <columns>
+                    <Column><Text text="ID"/></Column>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Description"/></Column>
+                    <Column><Text text="ReleaseDate"/></Column>
+                    <Column><Text text="Rating"/></Column>
+                    <Column><Text text="Price"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{LocalModel>ID}"/>
+                            <Text text="{LocalModel>Name}"/>
+                            <Text text="{LocalModel>Description}"/>
+                            
+                            <Text text="{LocalModel>Rating}"/>
+                            <Text text="{LocalModel>Price}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <VBox class="sapUiSmallMarginTop">
+
+                <Title text="Manage Product"/>
+
+                <Input value="{createModel>/ID}" placeholder="ID"/>
+                <Input value="{createModel>/Name}" placeholder="Name"/>
+                <Input value="{createModel>/Description}" placeholder="Description"/>
+
+                <!--  DatePicker -->
+                
+
+                <Input value="{createModel>/Rating}" type="Number" placeholder="Rating"/>
+                <Input value="{createModel>/Price}" type="Number" placeholder="Price"/>
+
+                <HBox>
+                    <Button text="Create" press="onPressCreateCall" type="Accept"/>
+                    <Button text="Update" press="onPressUpdate"/>
+                    <Button text="Delete" press="onPressDelete" type="Reject"/>
+                </HBox>
+
+            </VBox>
+
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,20 @@
+<mvc:View controllerName="sap.com.fragment.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page title="{i18n>userDetails}" showNavButton="true" navButtonPress="onBack">
+
+        <f:SimpleForm editable="false">
+            <f:content>
+                <Label text="{i18n>name}"/><Text text="{LocalModel>/name}"/>
+                <Label text="{i18n>id}"/><Text text="{LocalModel>/id}"/>
+                <Label text="{i18n>email}"/><Text text="{LocalModel>/email}"/>
+                <Label text="{i18n>age}"/><Text text="{LocalModel>/age}"/>
+                <Label text="{i18n>city}"/><Text text="{LocalModel>/city}"/>
+                <Label text="{i18n>price}"/><Text text="{ path: 'LocalModel>/price', formatter: '.formatter.formatPrice' }"/>
+            </f:content>
+        </f:SimpleForm>
+        
+    </Page>
+</mvc:View>

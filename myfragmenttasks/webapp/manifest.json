@@ -1,0 +1,103 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "sap.com.task.myfragmenttasks",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "febba757-b729-4f65-b95a-b29bffd87933"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sap.com.task.myfragmenttasks.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "sap.com.task.myfragmenttasks.view",
+        "async": true,
+        "viewPath": "sap.com.task.myfragmenttasks.view"
+      },
+     "routes": [
+        {
+          "pattern": "",
+          "name": "view1",
+          "target": "view1"
+        },
+        {
+          "pattern": "view2",
+          "name": "view2",
+          "target": "view2"
+        }
+      ],
+      "targets": {
+        "view1": {
+          "viewName": "View1"
+        },
+        "view2": {
+          "viewName": "View2"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.com.task.myfragmenttasks.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

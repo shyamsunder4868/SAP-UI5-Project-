@@ -1,0 +1,63 @@
+<mvc:View controllerName="sap.com.task.productdetails.controller.HomePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="HP_id_Page" title="{i18n>title}">
+
+        <Table id="HP_id_ProductTable"
+    selectionChange="HP_onSelectionChange"
+    mode="SingleSelectLeft"
+    items="{productModel>/Products}">
+
+            <!-- Toolbar -->
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="{i18n>title}" level="H2"/>
+                    <ToolbarSpacer/>
+                    <SearchField id="HP_id_Search"
+                        placeholder="{i18n>search}"
+                        liveChange="HP_onSearch"/>
+
+                        <Button text="Add"
+            type="Emphasized"
+            icon="sap-icon://add"
+            press="HP_onAdd"
+            class="sapUiTinyMarginBegin" />
+
+        <Button text="Update"
+            type="Default"
+            icon="sap-icon://edit"
+            press="HP_onUpdate" />
+
+        <Button text="Delete"
+            type="Reject"
+            icon="sap-icon://delete"
+            press="HP_onDelete" />
+                </Toolbar>
+            </headerToolbar>
+
+            <!-- Columns -->
+            <columns>
+        <Column><Text text="ID"/></Column>
+        <Column><Text text="Name"/></Column>
+        <Column><Text text="Description"/></Column>
+        <Column><Text text="Price"/></Column>
+        <Column><Text text="Rating"/></Column>
+    </columns>
+
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{productModel>ID}"/>
+                <Text text="{productModel>Name}"/>
+                <Text text="{productModel>Description}"/>
+                <Text text="{productModel>Price}"/>
+                <Text text="{productModel>Rating}"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+
+        </Table>
+
+    </Page>
+</mvc:View>

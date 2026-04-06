@@ -1,0 +1,16 @@
+<mvc:View controllerName="sap.com.task.rendringconcepts.controller.View1"
+
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <VBox class="sapUiSmallMargin">
+
+    <!-- Text UI -->
+    <Text id="text" text="Initial Text" />
+
+    <!-- Button -->
+    <Button text="Click Me" press="onPress" />
+
+  </VBox>
+
+</mvc:View>

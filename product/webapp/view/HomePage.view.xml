@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="sap.com.task.product.controller.HomePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="{i18n>appTitle}">
+
+        <!--  HEADER RIGHT SIDE BUTTONS -->
+        <headerContent>
+            <Button text="{i18n>btnAdd}" press="onAdd" type="Emphasized"/>
+            <Button text="{i18n>btnEdit}" press="onEdit"/>
+            <Button text="{i18n>btnDelete}" press="onDelete"/>
+        </headerContent>
+
+        <content>
+            <Table
+                id="HP_id_Table"
+                mode="SingleSelectLeft"
+                items="{/Products}">
+
+                <columns>
+                    <Column><Text text="{i18n>colID}"/></Column>
+                    <Column><Text text="{i18n>colName}"/></Column>
+                    <Column><Text text="{i18n>colDescription}"/></Column>
+                    <Column><Text text="{i18n>colRating}"/></Column>
+                    <Column><Text text="{i18n>colPrice}"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem  type="Navigation" press="onRowPress">
+                        <cells>
+                            <Text text="{ID}"/>
+                            <Text text="{Name}"/> 
+                            <Text text="{Description}"/>
+                            <Text text="{Rating}"/>
+                            <Text text="{path:'Price', formatter:'.formatter.currency'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </content>
+
+    </Page>
+</mvc:View>

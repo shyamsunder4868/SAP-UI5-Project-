@@ -1,0 +1,8 @@
+
+{
+  "users": [
+    { "id": "101", "name": "Shyam", "email": "shyam@gmail.com", "age": 22, "city": "Hyderabad", "price": 1000 },
+    { "id": "102", "name": "Rahul", "email": "rahul@gmail.com", "age": 24, "city": "Bangalore", "price": 1200 },
+    { "id": "103", "name": "Anjali", "email": "anjali@gmail.com", "age": 23, "city": "Pune", "price": 1500 }
+  ]
+}

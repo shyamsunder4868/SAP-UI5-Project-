@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+    <Dialog id="FHP_id_Dialog" title="{i18n>title}">
+
+        <VBox>
+            <Input id="FHP_id_Name" placeholder="{i18n>name}" />
+        </VBox>
+
+    </Dialog>
+
+</core:FragmentDefinition>

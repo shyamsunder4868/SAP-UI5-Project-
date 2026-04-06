@@ -1,0 +1,50 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog id="createDialog" title="{i18n>createProduct}" >
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+                <Input
+                    value="{createModel>/ID}"
+                    placeholder="{i18n>id}"
+                    maxLength="10" />
+
+                <Input
+                    value="{createModel>/Name}"
+                    placeholder="{i18n>name}"
+                    maxLength="50" />
+
+                <Input
+                    value="{createModel>/Description}"
+                    placeholder="{i18n>description}"
+                    maxLength="100" />
+
+                <Input
+                    value="{createModel>/Price}"
+                    placeholder="{i18n>price}"
+                    type="Number" />
+
+                <Input
+                    value="{createModel>/Rating}"
+                    placeholder="{i18n>rating}"
+                    type="Number" />
+
+            </VBox>
+
+        </content>
+
+        <beginButton>
+            <Button text="{i18n>save}" type="Emphasized" press="onDialogCreate"/>
+        </beginButton>
+
+        <endButton>
+            <Button text="{i18n>cancel}" press="onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

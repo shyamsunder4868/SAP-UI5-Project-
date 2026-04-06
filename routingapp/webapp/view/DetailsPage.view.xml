@@ -1,0 +1,50 @@
+<mvc:View 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" 
+    xmlns:form="sap.ui.layout.form"
+    controllerName="sap.com.task.routingapp.controller.DetailsPage">
+
+    <Page title="{i18n>titleDetails}">
+        <content>
+
+            <!-- Professional Details Form -->
+            <form:SimpleForm
+                layout="ResponsiveGridLayout"
+                editable="false"
+                class="sapUiSmallMargin">
+
+                <Label text="ID"/>
+                <Text text="{/id}"/>
+
+                <Label text="Name"/>
+                <Text text="{/name}"/>
+
+                <Label text="City"/>
+                <Text text="{/city}"/>
+
+                <Label text="Salary"/>
+                <Text text="{/salary}"/>
+
+                <Label text="Status"/>
+                <Text text="{/status}"/>
+
+                <Label text="Role"/>
+                <Text text="{/role}"/>
+
+            </form:SimpleForm>
+
+            <!-- Actions -->
+            <HBox justifyContent="End" class="sapUiSmallMargin">
+                <Button 
+                    text="{i18n>edit}" 
+                    type="Emphasized"
+                    press="onEdit"
+                    class="sapUiTinyMarginEnd"/>
+                <Button 
+                    text="{i18n>back}" 
+                    press="onBack"/>
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>

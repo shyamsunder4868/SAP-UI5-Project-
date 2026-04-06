@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="sap.com.task.product.controller.DetailPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="{i18n>detailTitle}" showNavButton="true" navButtonPress="onPressNav">
+
+        <content>
+
+            
+            <HBox width="100%" justifyContent="SpaceBetween">
+
+                <!-- PRODUCT -->
+                <VBox class="sapUiSmallMargin" width="30%">
+                    <Title text="Product Info" level="H3"/>
+                    <Text text="ID: {ID}" />
+                    <Text text="Name: {Name}" />
+                    <Text text="Description: {Description}" />
+                    <Text text="Rating: {Rating}" />
+                    <Text text="{= 'Price: ' + ${Price} }" />
+                </VBox>
+
+                <!-- CATEGORY -->
+                <VBox class="sapUiSmallMargin" width="30%">
+                    <Title text="Category Info" level="H3"/>
+
+                    <Text text="{= ${Category} ? 'ID: ' + ${Category/ID} : 'No Category'}" />
+                    <Text text="{= ${Category} ? 'Name: ' + ${Category/Name} : ''}" />
+                </VBox>
+
+                <!-- SUPPLIER -->
+                <VBox class="sapUiSmallMargin" width="30%">
+                    <Title text="Supplier Info" level="H3"/>
+
+                    <Text text="{= ${Supplier} ? 'ID: ' + ${Supplier/ID} : 'No Supplier'}" />
+                    <Text text="{= ${Supplier} ? 'Name: ' + ${Supplier/Name} : ''}" />
+                    <Text text="{= ${Supplier} ? 'City: ' + ${Supplier/Address/City} : ''}" />
+                    <Text text="{= ${Supplier} ? 'Country: ' + ${Supplier/Address/Country} : ''}" />
+                </VBox>
+
+            </HBox>
+
+        </content>
+
+    </Page>
+</mvc:View>

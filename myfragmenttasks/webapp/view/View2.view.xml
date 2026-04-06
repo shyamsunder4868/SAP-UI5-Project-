@@ -1,0 +1,15 @@
+<mvc:View
+    controllerName="sap.com.task.myfragmenttasks.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="View2">
+        <content>
+            <Text text="{ path: 'localData>/status', formatter: 'sap.com.task.myfragmenttasks.model.myFirst.formatter.formatStatus' }"/>
+            <Text text="{ path: 'localData>/date', formatter: 'sap.com.task.myfragmenttasks.model.myFirst.formatter.formatDate' }"/>
+            
+            <Button text="Open Dialog" press="onOpenDialog"/>
+            <Button text="Back to View1" press="onNavBack"/>
+        </content>
+    </Page>
+</mvc:View>

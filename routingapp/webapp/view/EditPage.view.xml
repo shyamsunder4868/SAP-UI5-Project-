@@ -1,0 +1,33 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core"
+    controllerName="sap.com.task.routingapp.controller.EditPage">
+
+    <Page title="{i18n>titleEdit}">
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <Label text="{i18n>name}"/>
+                <Input value="{/name}" required="true" width="20%"/>
+
+                <Label text="{i18n>city}"/>
+                <Input value="{/city}" required="true" width="20%"/>
+
+                <Label text="{i18n>salary}"/>
+                <Input value="{/salary}" type="Number" width="20%"/>
+
+                <!-- Status as ComboBox -->
+                <Label text="{i18n>status}"/>
+                <ComboBox selectedKey="{/status}" width="20%">
+                    <items>
+                        <core:Item key="Active" text="Active"/>
+                        <core:Item key="Inactive" text="Inactive"/>
+                    </items>
+                </ComboBox>
+
+            </VBox>
+
+            <Button text="{i18n>save}" press="onSave"/>
+            <Button text="{i18n>cancel}" press="onBack"/>
+
+        </content>
+    </Page>
+</mvc:View>
